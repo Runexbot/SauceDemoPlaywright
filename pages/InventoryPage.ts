@@ -24,16 +24,16 @@ export class InventoryPage {
     await this.sortDropdown.selectOption('hilo');
   }
 
-  async verifyFirstItemIsMostExpensive() {
+  async verifyArrayofPricesSameAsSortedPrices() {
     const pricesText = await this.itemPrices.allInnerTexts();
-    const prices = pricesText.map(price => parseFloat(price.replace('$', '')));
-    const sortedPrices = [...prices].sort((a, b) => b - a);
-    expect(prices).toEqual(sortedPrices);
+    const numericPrices = pricesText.map(price => parseFloat(price.replace('$', '')));
+    const sortedPrices = [...numericPrices].sort((a, b) => b - a);
+    expect(numericPrices).toEqual(sortedPrices);
   }
 
   async addItemToCartByIndex(index: number) {
-    const addToCartBtn = this.inventoryItems.nth(index).locator('button');
-    await addToCartBtn.click();
+    const addToCartButton = this.inventoryItems.nth(index).locator('button');
+    await addToCartButton.click();
   }
 
   async goToCart() {

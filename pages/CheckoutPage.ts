@@ -5,9 +5,9 @@ export class CheckoutPage {
   readonly firstNameInput: Locator;
   readonly lastNameInput: Locator;
   readonly postalCodeInput: Locator;
-  readonly continueBtn: Locator;
-  readonly finishBtn: Locator;
-  readonly itemTotalLabel: Locator;
+  readonly continueButton: Locator;
+  readonly finishButton: Locator;
+  readonly subtotalValue: Locator;
   readonly taxLabel: Locator;
   readonly totalLabel: Locator;
   readonly completeHeader: Locator;
@@ -17,9 +17,9 @@ export class CheckoutPage {
     this.firstNameInput = page.getByTestId('firstName');
     this.lastNameInput = page.getByTestId('lastName');
     this.postalCodeInput = page.getByTestId('postalCode');
-    this.continueBtn = page.getByTestId('continue');
-    this.finishBtn = page.getByTestId('finish');
-    this.itemTotalLabel = page.getByTestId('subtotal-label');
+    this.continueButton = page.getByTestId('continue');
+    this.finishButton = page.getByTestId('finish');
+    this.subtotalValue = page.getByTestId('subtotal-label');
     this.taxLabel = page.getByTestId('tax-label');
     this.totalLabel = page.getByTestId('total-label');
     this.completeHeader = page.getByTestId('complete-header');
@@ -29,24 +29,24 @@ export class CheckoutPage {
     await this.firstNameInput.fill(firstName);
     await this.lastNameInput.fill(lastName);
     await this.postalCodeInput.fill(zip);
-    await this.continueBtn.click();
+    await this.continueButton.click();
   }
 
   async verifyTotalCalculation() {
-    const itemTotalStr = await this.itemTotalLabel.innerText();
-    const taxStr = await this.taxLabel.innerText();
-    const totalStr = await this.totalLabel.innerText();
+    const subtotalString = await this.subtotalValue.innerText();
+    const taxString = await this.taxLabel.innerText();
+    const totalString = await this.totalLabel.innerText();
 
-    const itemTotal = parseFloat(itemTotalStr.split('$')[1]);
-    const tax = parseFloat(taxStr.split('$')[1]);
-    const displayedTotal = parseFloat(totalStr.split('$')[1]);
+    const itemTotal = parseFloat(subtotalString.split('$')[1]);
+    const tax = parseFloat(taxString.split('$')[1]);
+    const displayedTotal = parseFloat(totalString.split('$')[1]);
 
     const calculatedTotal = itemTotal + tax;
     expect(displayedTotal).toBeCloseTo(calculatedTotal, 2);
   }
 
   async finishCheckout() {
-    await this.finishBtn.click();
+    await this.finishButton.click();
   }
 
   async verifyOrderCompletion() {

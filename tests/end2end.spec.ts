@@ -40,7 +40,7 @@ test.describe('Sauce Demo Automation Suite', () => {
   test('Sorting Functionality - High to Low', async () => {
     await loginPage.login('standard_user', 'secret_sauce');
     await inventoryPage.sortByPriceHighToLow();
-    await inventoryPage.verifyFirstItemIsMostExpensive();
+    await inventoryPage.verifyArrayofPricesSameAsSortedPrices();
   });
   
 });
