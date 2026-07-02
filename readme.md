@@ -12,8 +12,9 @@ This repository contains the End-to-End (E2E) automated test suite for SauceDemo
 ## Setup Instructions
 
 1. Clone the repository: `git clone https://github.com/Runexbot/SauceDemoPlaywright.git`
-2. Install dependencies: `npm install`
-3. Install Playwright browsers: `npx playwright install`
+2. Move directory `cd .\SauceDemoPlaywright\`
+3. Install dependencies: `npm install`
+4. Install Playwright browsers: `npx playwright install`
 
 ## Execution Instructions
 
